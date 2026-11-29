@@ -159,7 +159,13 @@
         ],
         "sha256": "1792502fbbba7bfd03de7f0d533d397666fcda46cf1be2cc7fbf9a402548bab7"
       },
-      "notes": "Bufanda verde y cicatriz en mentón legibles. La alabarda y la heráldica requieren revisión."
+      "notes": "Bufanda verde y cicatriz en mentón legibles. La alabarda y la heráldica requieren revisión.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Mirada amistosa solicitada; revisar si transmite demasiada tranquilidad para un guardia bajo amenaza.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "corwin",
@@ -202,7 +208,13 @@
         ],
         "sha256": "91ebf9f94d9746582c1f0339e40877394ea5d0f6e891e358528f5dc8fe2a36c3"
       },
-      "notes": "Marca en la ceja, delantal y sonrisa seca visibles. La jarra y los bordados son elementos añadidos."
+      "notes": "Marca en la ceja, delantal y sonrisa seca visibles. La jarra y los bordados son elementos añadidos.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Media sonrisa seca documentada; conservar solo si resulta contenida y coherente con el oficio.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "emil",
@@ -232,7 +244,13 @@
         ],
         "sha256": "559f66ab274eeb39982beafbda19e970aa58ddd8e83ff573b0bf29b211881e20"
       },
-      "notes": "Barba rojiza y risa legibles. La vajilla y los utensilios sobran para una pose neutra."
+      "notes": "Barba rojiza y risa legibles. La vajilla y los utensilios sobran para una pose neutra.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Risa explícita en prompt y notas; prioridad alta para revisión.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "toren",
@@ -292,7 +310,13 @@
         ],
         "sha256": "fe5c48ee9a83ad008e78cfaeae97cfa0352af391e3a3f8e8a3c7e66610fff7ba"
       },
-      "notes": "Lado rapado y rostro expresivo. Revisar cantidad de herramientas y adornos."
+      "notes": "Lado rapado y rostro expresivo. Revisar cantidad de herramientas y adornos.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Inicio de risa solicitado; prioridad alta para revisión.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "aldra",
@@ -588,7 +612,13 @@
         ],
         "sha256": "8a05ac27fbaa18a8628749390fd22cae42de55745828ee48cf16105866a1d6e6"
       },
-      "notes": "Abrigo de trabajo y gesto sereno. El pescado y los accesorios son añadidos."
+      "notes": "Abrigo de trabajo y gesto sereno. El pescado y los accesorios son añadidos.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Expresión optimista solicitada; revisar intensidad.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "mira",
@@ -618,7 +648,13 @@
         ],
         "sha256": "ac565ec715c3c2fca06724ffa0911984e8408d06550e6908e4cc9c74c7bb5d17"
       },
-      "notes": "Pañuelo azul y pelo rojizo. La red ayuda a leer el oficio. Revisar el emblema."
+      "notes": "Pañuelo azul y pelo rojizo. La red ayuda a leer el oficio. Revisar el emblema.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Expresión divertida solicitada; revisar intensidad.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "jorun",
@@ -798,7 +834,13 @@
         ],
         "sha256": "47b1bc847c4d1a79b4f54d4153cf88e53d90f3da57a65363dd35f2700099bfe5"
       },
-      "notes": "Delantal con harina y expresión cálida. La masa y la cesta son añadidos."
+      "notes": "Delantal con harina y expresión cálida. La masa y la cesta son añadidos.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Expresión cálida solicitada; no equivale necesariamente a una sonrisa excesiva.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "roan",
@@ -858,7 +900,13 @@
         ],
         "sha256": "ee60953396f17d9e91170092ab7faec6c025f6a9b02f8f08d181f3cd7276dbac"
       },
-      "notes": "Guantes gastados y sonrisa contenida. Los instrumentos acumulados necesitan revisión de vestuario."
+      "notes": "Guantes gastados y sonrisa contenida. Los instrumentos acumulados necesitan revisión de vestuario.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Sonrisa contenida documentada; revisar contexto, no rechazo automático.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "kestrel",
@@ -888,7 +936,13 @@
         ],
         "sha256": "da15e5868cdbdf3a1c047354f04df6caaaa1237042252b12fb142ac17c9cb375"
       },
-      "notes": "Mechón claro, capa parda y expresión seca. Revisar si bastón y emblema corresponden."
+      "notes": "Mechón claro, capa parda y expresión seca. Revisar si bastón y emblema corresponden.",
+      "artReview": {
+        "status": "pendiente-inspeccion-visual",
+        "reason": "Media sonrisa seca solicitada; revisar contexto.",
+        "source": "prompt y notas históricos; no inspección de píxeles en esta revisión",
+        "date": "2026-11-29"
+      }
     },
     {
       "key": "stormkeep",

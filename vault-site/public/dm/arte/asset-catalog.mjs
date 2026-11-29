@@ -742,10 +742,10 @@ export const publicAssets={
     "tags": []
   },
   "NPC/blacksmith": {
-    "src": "/docs/art-references/herrero-retrato.png",
-    "alt": "Herrero",
-    "status": "referencia",
-    "tags": []
+    "src": "/dm/libro/editorial/assets/NPC/blacksmith_winter.png",
+    "alt": "Herrero · Stormkeep",
+    "status": "aprobado-usuario",
+    "tags": ["herrero","invierno","fotorrealista","transparente"]
   },
   "UI/panel_frame": {
     "src": "/libro/edition/universal/assets/panel-frame.svg",
