@@ -1225,11 +1225,6 @@
           "id": "NPC/aldra",
           "status": "candidato",
           "role": "retrato"
-        },
-        {
-          "id": "NPC/aldra_inicio",
-          "status": "candidate",
-          "role": "Retrato de primera sesión"
         }
       ],
       "fields": {
