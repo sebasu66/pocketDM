@@ -73,18 +73,18 @@ function historyEntry(h,defaults){
  const p=el('p',h.kind==='attack'?'result-prose':'');if(h.speaker){const strong=el('strong','speaker');strong.textContent=h.speaker+': ';p.append(strong)}p.append(textNode(h.text??''));n.append(p);return n
 }
 export class BookUniversalPage extends HTMLElement{
- #document=null;#observer;#resolved=null;#view=null;#images=new Map();#busy=false;#handler=null;#generation=0;#cameras=[];#edgeCleanups=[];
+ #document=null;#observer;#resolved=null;#view=null;#images=new Map();#busy=false;#handler=null;#generation=0;#cameras=[];#edgeCleanups=[];#viewportChanged=()=>{if(this.#document&&this.#view!==this.view)this.#render(this.#document)};
  constructor(){
   super();const root=this.attachShadow({mode:'open'}),link=el('link');link.rel='stylesheet';link.href=stylesheet;this.surface=el('article','surface');this.surface.setAttribute('aria-label','Página de aventura');root.append(link,this.surface);
   this.#observer=new ResizeObserver(()=>{if(this.#document&&this.#view!==this.view)this.#render(this.#document)});
  }
- connectedCallback(){this.#observer.observe(this);if(this.#document)this.#render(this.#document)}
- disconnectedCallback(){this.#observer.disconnect();this.#stopCameras()}
+ connectedCallback(){this.#observer.observe(this);window.addEventListener('resize',this.#viewportChanged);if(this.#document)this.#render(this.#document)}
+ disconnectedCallback(){this.#observer.disconnect();window.removeEventListener('resize',this.#viewportChanged);this.#stopCameras()}
  #stopCameras(){for(const c of this.#cameras)c.camera.stop();this.#cameras=[];for(const dispose of this.#edgeCleanups)dispose();this.#edgeCleanups=[]}
  previewCamera(mode='play'){if(!['start','end','play'].includes(mode))throw Error('Modo de cámara inválido');this.setAttribute('camera-preview',mode==='play'?'start':mode);for(const c of this.#cameras)c.run(mode)}
  static get observedAttributes(){return ['preview-view']}
  attributeChangedCallback(){if(this.#document&&this.#view!==this.view)this.#render(this.#document)}
- get view(){const v=this.getAttribute('preview-view');return ['mobile','desktop','fold'].includes(v)?v:(this.clientWidth<=600?'mobile':this.clientWidth<=900?'fold':'desktop')}
+ get view(){const v=this.getAttribute('preview-view');if(['mobile','desktop','fold'].includes(v))return v;const w=this.clientWidth||document.documentElement.clientWidth,h=document.documentElement.clientHeight;return w<=600||this.hasAttribute('viewport-aware')&&document.documentElement.clientWidth/h<.9?'mobile':w<=900?'fold':'desktop'}
  get document(){return this.#document?structuredClone(this.#document):null}
  set document(value){this.setPage(value)}
  setPage(value){const next=structuredClone(value);resolvePage(next,'mobile');resolvePage(next,'desktop');resolvePage(next,'fold');this.#render(next);this.#document=next;return this}

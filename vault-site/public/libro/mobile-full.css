@@ -57,3 +57,5 @@ body.pdm-mobile-full:not(.edition-opening) #viewport{height:calc(100dvh - 56px -
 body.pdm-mobile-full:not(.edition-opening) #book.single{width:100vw}
 body.pdm-mobile-full:not(.edition-opening) #book.single .leaf{padding:8px;min-height:0}
 }
+
+@media(orientation:portrait){body.pdm-mobile-full[data-reader-view=character] .roster-stage{display:block;height:auto}body.pdm-mobile-full[data-reader-view=character] .roster-large-art{height:auto;max-height:45dvh}body.pdm-mobile-full[data-reader-view=character] .roster-large-art img{max-height:45dvh}body.pdm-mobile-full[data-reader-view=character] .roster-right{overflow:visible}body.pdm-mobile-full[data-reader-view=character] #book.single .leaf,body.pdm-mobile-full[data-reader-view=character] #book.single .leafbody,body.pdm-mobile-full[data-reader-view=character] .leafbody>.folio-module,body.pdm-mobile-full[data-reader-view=character] stormkeep-roster{height:auto;overflow:visible}}

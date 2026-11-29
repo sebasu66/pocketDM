@@ -4,7 +4,7 @@
   "short_name": "Pocket DM",
   "description": "Tu aventura ilustrada interactiva",
   "lang": "es",
-  "start_url": "/libro/",
+  "start_url": "/app/",
   "scope": "/",
   "display": "fullscreen",
   "display_override": [
