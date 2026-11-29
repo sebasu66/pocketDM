@@ -1,4 +1,5 @@
-import '../edition/universal/book-page.mjs';
+import '../edition/universal/book-page.mjs?v=portrait3';
+import {portrait,preference,setPreference,observeLayout} from '../screen-layout.mjs';
 import {samples} from '../edition/universal/demo-content.mjs';
 import {makeEditorial,route} from '../edition/universal/editorial-series.mjs';
 const page=document.querySelector('book-universal-page'),byId=new Map(samples.map(p=>[p.id,p])),key='pocketdm-universal-trial-v1';
@@ -22,3 +23,5 @@ page.setChoiceHandler(({pageId,choiceId})=>{
 });
 document.getElementById('restart').onclick=()=>{if(active.id==='cover'||confirm('¿Reiniciar la aventura de prueba?'))show('cover')};
 try{let saved=null;try{saved=JSON.parse(sessionStorage.getItem(key)||'null')}catch{};if(saved&&byId.has(saved.pageId)){try{show(saved.pageId,saved.answer||'',false)}catch{show('cover','',false)}}else show('cover','',false)}catch(e){const error=document.getElementById('trial-error');error.hidden=false;error.textContent='No se pudo abrir la prueba: '+e.message}
+
+const toggle=document.getElementById('layout-toggle');function updateLayout(){document.documentElement.dataset.readingLayout=portrait()?'vertical':'wide';toggle.textContent=preference()==='vertical'?'Vertical':'Auto';toggle.setAttribute('aria-pressed',String(preference()==='vertical'));toggle.title='Vista actual: '+(portrait()?'vertical':'panorámica')+' · pulsá para alternar Auto y Vertical'}toggle.onclick=()=>setPreference(preference()==='vertical'?'auto':'vertical');observeLayout(updateLayout);updateLayout();
