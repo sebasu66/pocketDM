@@ -613,14 +613,6 @@ export const publicAssets={
       "variant"
     ]
   },
-  "NPC/aldra_inicio": {
-    "src": "/docs/art-references/stormkeep-inicio/aldra.jpg",
-    "alt": "aldra · inicio",
-    "status": "referencia",
-    "tags": [
-      "inicio"
-    ]
-  },
   "BKG/hospicio_inicio": {
     "src": "/docs/art-references/stormkeep-inicio/hospicio.jpg",
     "alt": "hospicio · inicio",
