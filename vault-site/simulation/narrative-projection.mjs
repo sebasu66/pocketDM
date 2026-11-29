@@ -9,7 +9,7 @@ const actions={ 'consume-ration':'Una pausa en el camino',travel:'El camino reco
 function projectedCheck(c,e){
  ensure(c.id.startsWith(e.id+'.'),'Check outside event');
  ensure(c.visibility==='player','Private check');
- return validateCheck(Object.fromEntries(checkKeys.filter(k=>Object.hasOwn(c,k)).map(k=>[k,copy(c[k])])));
+ const projected=Object.fromEntries(checkKeys.filter(k=>Object.hasOwn(c,k)).map(k=>[k,copy(c[k])]));if(c.actorId===e.actorId&&c.breakdown)projected.breakdown=copy(c.breakdown);return validateCheck(projected);
 }
 function fallback(e,nodes){
  const label=id=>nodes.find(n=>n.id===id)?.name;

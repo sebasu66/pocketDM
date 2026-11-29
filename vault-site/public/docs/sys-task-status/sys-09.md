@@ -171,3 +171,7 @@ Sección /dm/mundo/#registros: 84 registros de autoría y pruebas, 192 relacione
 ### Colección editorial v1
 
 Ocho plantillas independientes seleccionables en editor, galería y miniaventura de prueba. Papel continuo, encabezados, bordes orgánicos, retrato aprobado, fundidos y barras 9-slice con tintes configurables. Pruebas de contrato, navegador y regresiones PASS. Sin cambios de reglas ni estado real. Pendiente revisión artística del usuario y sincronización compartida.
+
+### Tarea #21 · Libro unificado y detalle de chequeos
+
+Implementado para demo y proyección del laboratorio actual: ocho plantillas consistentes, diálogo sobre pincelada, scroll interno, desglose validado del actor propio. Pruebas locales PASS. La integración de skill-check avanzado y campaña real continúa pendiente; no se alteran tiradas ni reglas. Ver editorial-unified-v02.md.

@@ -82,3 +82,31 @@ h2.copy{font-size:clamp(24px,4cqw,44px);font-weight:500;line-height:1.15}
 .choice-row.has-normal::before{filter:var(--normal-filter,none)}
 .choice-row.has-hover:not(:disabled):is(:hover,:focus-visible)::before{filter:var(--hover-filter,var(--normal-filter,none))}
 .choice-row.chosen.has-selected::before{filter:var(--selected-filter,var(--normal-filter,none))}
+
+/* Printed conversation: painted paper, fine pencil outline, scrollable transcript. */
+.interaction.editorial-panel{margin:10px 12px 14px;max-width:calc(100% - 24px);border:0!important;background:transparent!important;overflow:visible}
+.interaction.editorial-panel.has-panel::before{filter:var(--panel-filter,none);opacity:.88}
+.pencil-outline{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);pointer-events:none;z-index:-1;overflow:visible}
+.pencil-outline path{fill:none;stroke:var(--panel-outline,#a79a8377);stroke-width:1.1}
+.editorial-panel .interaction-history{max-height:var(--history-height,300px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#a6957c55 transparent;padding:4px 5px;gap:11px;touch-action:pan-y}
+.editorial-panel .interaction-history:focus-visible{outline:1px solid #ddc6a5;outline-offset:2px}
+.editorial-panel .history-entry.speech{border:0;padding:0}
+.editorial-panel .history-entry.narration{font-style:italic;opacity:.83;font-size:.91em}
+.editorial-panel .interaction-text{padding:0;border:0}
+.editorial-panel .interaction-header{border:0;padding:0}
+.editorial-panel .history-entry.chosen{align-self:flex-end;width:94%}
+.editorial-panel .result-details,.editorial-panel .result-badge{font-family:system-ui,sans-serif}
+.editorial-panel .options button.choice-row{line-height:1.35}
+.editorial-panel .result-details{margin-left:0}
+.editorial-panel .result-details dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:8px 0}
+.editorial-panel .result-details dt,.editorial-panel .result-details dd{margin:0;overflow-wrap:anywhere}
+.editorial-panel .result-details dd{text-align:right;font-weight:600}
+.editorial-panel .result-details ul{padding-left:18px;margin:7px 0}
+.editorial-panel .result-details li{margin:5px 0}
+.editorial-panel .result-details .formula{font-variant-numeric:tabular-nums;opacity:.88}
+.editorial-panel .result-details .detail-missing{opacity:.78;font-style:italic}
+.editorial-panel .result-details .detail-reason{margin-top:6px}
+.editorial-panel .result-details .detail-source{font-size:.9em;opacity:.8}
+
+/* The pencil border is intentionally faint; the brush texture is the visual edge. */
+.editorial-panel .pencil-outline path{stroke-width:.8}

@@ -53,17 +53,41 @@ resolution:base('resolution','08 · Desenlace','Cierre contemplativo. Ilustraci�
  kicker(),heading({align:'center',ruleWidth:220}),stage([background()],2.15,1.08,1.5),prose({align:'center',indent:0,capital:false,fontStyle:'italic'}),interaction({optionRotation:0,optionWidth:70},{optionWidth:94})
 ])
 };
+
+const sharedTitle=heading({position:'overlay',x:4,y:77,anchorY:'bottom',bottomAnchor:15,width:92,z:8,padding:0,fontSize:39,lineHeight:1.08,color:'#f4dfbe',shadowOpacity:95,shadowBlur:8,shadowY:2,ruleWidth:0},{y:76,fontSize:28,padding:0});
+const palette={cover:'#47423c',location:'#414a4a',dialogue:'#49423b',exploration:'#384a4d',check:'#414a47',decision:'#4b4241',combat:'#53383a',resolution:'#46453d'};
+for(const [kind,t] of Object.entries(templates)){
+ const hero=t.elements.find(x=>x.id==='hero'),oldPanel=t.elements.find(x=>x.type==='interaction');
+ hero.children=hero.children.filter(x=>x.id!=='hero-title');
+ const title=structuredClone(sharedTitle);
+ if(kind==='cover'){delete title.layout.base.bottomAnchor;title.layout.base.anchorY='top';title.layout.base.y=29;title.layout.mobile.y=27;title.layout.base.align='center'}
+ if(kind==='dialogue'){
+  title.binding='editorial.npcName';title.layout.base.bottomAnchor=16;title.layout.base.y=78;title.layout.mobile.y=78;
+  title.layout.base.fontSize=34;title.layout.mobile.fontSize=26;
+  const bg=hero.children.find(x=>x.id==='background');bg.layout.base.blur=3;
+  const npc=hero.children.find(x=>x.id==='character');Object.assign(npc.layout.base,{x:24,y:0,width:52,height:100});Object.assign(npc.layout.mobile,{x:10,y:0,width:80,height:100});Object.assign(npc.layout.fold,{x:19,width:62});
+  const profession=text('npc-role','Oficio','editorial.npcRole','label',visual({position:'overlay',x:4,y:91,anchorY:'bottom',bottomAnchor:9,width:92,z:9,fontFamily:'Arial,sans-serif',fontSize:14,color:'#f0dfc6',shadowOpacity:95,shadowBlur:5,shadowY:1,padding:0},{fontSize:12,y:91}),'Oficio del NPC al pie de su retrato.');
+  hero.children.push(profession);
+ }
+ if(kind!=='cover'){hero.layout.base.ratio=2.1;hero.layout.mobile.ratio=1.12;hero.layout.fold.ratio=1.6}
+ hero.children.push(title);
+ const panel=interaction({panelSkin:'UI/grunge_bar_1',panelTint:palette[kind],panelOutlineColor:'#a79a8377',editorialPanel:true,historyHeight:kind==='dialogue'?290:360,optionFontFamily:body,optionFontSize:18,optionWidth:100,optionRotation:0,optionStagger:0,optionShadowOpacity:0,optionTint:kind==='combat'?'#b77d71':'#c6b18b',optionHoverTint:'#ead9b8',optionSelectedTint:kind==='combat'?'#b77d71':'#b8c3ad',optionGap:7,optionPadding:10,padding:20},{padding:15,fontSize:17,optionFontSize:17,historyHeight:kind==='dialogue'?240:290});
+ panel.instructions=oldPanel.instructions+' Panel editorial pintado, sin nombres repetidos, con historial desplazable.';
+ t.elements=[kicker(),hero,...(kind==='dialogue'?[]:[prose({},{align:'left'})]),slot(),panel];
+ t.layout.base.background='#242729';t.layout.base.paperOpacity=48;
+}
 const pageKinds={cover:'cover',location:'location',dialogue:'dialogue',exploration:'exploration',perception:'check',athletics:'check',decision:'decision',combat:'combat',victory:'resolution',detour:'resolution',return:'resolution'};
-const labels={cover:'Stormkeep / Miniaventura de prueba',location:'Stormkeep / Cuaderno de viaje',dialogue:'Stormkeep / Encuentro',exploration:'Cuaderno de viaje / El bosque',check:'Crónica / Resolución de habilidad',decision:'Crónica / Encrucijada',combat:'Crónica / Encuentro',resolution:'Epílogo / El farol del paso'};
+const labels={cover:'Stormkeep',location:'Stormkeep / Plaza',dialogue:'Stormkeep / Herrería',exploration:'Stormkeep / Bosque',perception:'Stormkeep / Bosque',athletics:'Stormkeep / Bosque / Zanja',decision:'Stormkeep / Bosque / Encrucijada',combat:'Stormkeep / Bosque',victory:'Stormkeep / Refugio',detour:'Stormkeep / Refugio',return:'Stormkeep / Plaza'};
 const bg={cover:'BKG/orange_sky',location:'BKG/plaza',dialogue:'BKG/forja_interior',exploration:'BKG/snow_forest',perception:'BKG/night_forest',athletics:'BKG/snow_forest',decision:'BKG/night_forest',combat:'BKG/snow_forest',victory:'BKG/forja_interior',detour:'BKG/snow_forest',return:'BKG/plaza'};
 export const editorialPresets=Object.entries(templates).map(([key,template])=>({key:'editorial-'+key,template,scene:Object.keys(pageKinds).find(id=>pageKinds[id]===key)}));
 export function makeEditorial(p,response=''){
  const d=make(p,response),kind=pageKinds[p.id];if(!kind)throw Error('Tipo editorial desconocido: '+p.id);
  d.template=structuredClone(templates[kind]);
  d.composition={schemaVersion:1,id:'editorial.farol.'+p.id,templateId:d.template.id,templateRevision:d.template.revision,overrides:{},assets:{}};
- Object.assign(d.content.bindings,{'scene.background':bg[p.id],'editorial.eyebrow':labels[kind],'editorial.city':'BKG/stormkeep','editorial.pc':'PC/galahad'});
+ Object.assign(d.content.bindings,{'scene.background':bg[p.id],'editorial.eyebrow':labels[p.id],'editorial.city':'BKG/stormkeep','editorial.pc':'PC/galahad'});
  if(kind==='cover')d.content.bindings['scene.titleImage']='LOGO/stormkeep';
- if(kind==='dialogue')d.content.bindings['npc.portrait']='NPC/blacksmith';
+ if(kind==='dialogue'){d.content.bindings['npc.portrait']='NPC/blacksmith';d.content.bindings['editorial.npcName']=p.speaker;d.content.bindings['editorial.npcRole']=p.speakerRole;d.content.interaction.title='';d.content.interaction.subtitle='';d.content.interaction.history.unshift({id:'dialogue-intro',kind:'narration',text:p.text.join(' ')});}
+ if(kind==='check'){const c=d.content.interaction.history.find(h=>h.kind==='check')?.check;if(c?.source==='demo'){c.breakdown={baseDifficulty:'hard',conditions:[{source:'task',grade:'hard',reason:c.reason}],rule:'task-only'};c.formula=c.base+' × 2/3 (redondeo de demo) → '+c.target}}
  if(kind!=='dialogue')d.content.interaction.title=d.content.interaction.options.length>1&&!d.content.interaction.terminal?'¿Qué hacés?':'';
  return d;
 }

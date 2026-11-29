@@ -1,4 +1,4 @@
-import '../edition/universal/book-page.mjs?v=portrait3';
+import '../edition/universal/book-page.mjs?v=editorial4';
 import {portrait,preference,setPreference,observeLayout} from '../screen-layout.mjs';
 import {samples} from '../edition/universal/demo-content.mjs';
 import {makeEditorial,route} from '../edition/universal/editorial-series.mjs';

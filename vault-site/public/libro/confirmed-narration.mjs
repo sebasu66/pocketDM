@@ -9,6 +9,6 @@ export function readConfirmedNarration(data,scope){
  const e=data.presentation;
  requireThat(exact(e,['id','revision','phase','title','roman','text','checks'])&&e.id===data.eventId&&e.revision===data.revision&&typeof e.title==='string'&&Array.isArray(e.text)&&Array.isArray(e.checks),'Invalid presentation');
  requireThat(e.text.every(t=>typeof t==='string'||exact(t,['check'])&&typeof t.check==='string'),'Invalid text token');
- requireThat(e.checks.every(c=>exact(c,['schemaVersion','id','actorId','actorName','skillId','skillName','base','target','difficulty','reason','dice','roll','outcome','visibility','source','role','formula'])&&typeof c.id==='string'&&c.id.startsWith(e.id+'.')),'Invalid check projection');
+ requireThat(e.checks.every(c=>exact(c,['schemaVersion','id','actorId','actorName','skillId','skillName','base','target','difficulty','reason','dice','roll','outcome','visibility','source','role','formula','breakdown'])&&(!c.breakdown||c.actorId===scope.actorId)&&typeof c.id==='string'&&c.id.startsWith(e.id+'.')),'Invalid check projection');
  return validateEvent(structuredClone(e));
 }

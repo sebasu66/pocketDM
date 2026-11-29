@@ -7,6 +7,7 @@ import {validateSheet,derived} from '../public/laboratorio/character-sheet.mjs';
 import {conditionProfile} from '../public/laboratorio/conditions.mjs';
 import {simulateDuel} from '../public/laboratorio/duel.mjs';
 import {validateCheck} from '../public/libro/check-contract.mjs';
+import {labCheckBreakdown} from './check-breakdown.mjs';
 import {buildImpactContext} from './ripple-impact.mjs';
 import {createModule,moduleActions,resolveModule,moduleView} from './module-runtime.mjs';
 const copy=structuredClone, own=Object.hasOwn;
@@ -67,7 +68,7 @@ function commandShape(c){
 }
 const actionPart=c=>select(c,['action','targetId','encounterId','intentId']);
 function sheetChanges(before,after){const changes=[];const add=(path,a,b)=>{if(hash(a)!==hash(b))changes.push({path,before:a,after:b})};for(const l of before.locations){const n=after.locations.find(x=>x.id===l.id);add('locations.'+l.id+'.hp',l.hp,n.hp);add('locations.'+l.id+'.disabled',l.disabled,n.disabled)}for(const i of before.inventory){const n=after.inventory.find(x=>x.id===i.id);add('inventory.'+i.id+'.quantity',i.quantity,n?.quantity??0);if(i.hp!==undefined)add('inventory.'+i.id+'.hp',i.hp,n?.hp??0)}for(const k of ['fatigue','bleeding','prone','stunTurns','incapacitated','unconscious','fear','cold','extraLoad','light'])add('state.'+k,before.state[k],after.state[k]);add('effectiveAP',conditionProfile(before).ap,conditionProfile(after).ap);return changes}
-function checkProjection(c,id){const p=select(c,['schemaVersion','id','actorId','actorName','skillId','skillName','base','target','difficulty','reason','dice','roll','outcome','visibility','source','role','formula']);p.id=id+'.'+p.id;return validateCheck(p)}
+function checkProjection(c,id,actorId){const p=select(c,['schemaVersion','id','actorId','actorName','skillId','skillName','base','target','difficulty','reason','dice','roll','outcome','visibility','source','role','formula']);const breakdown=labCheckBreakdown(c,actorId);if(breakdown)p.breakdown=breakdown;p.id=id+'.'+p.id;return validateCheck(p)}
 function resolve(base,state,access,c){
  const fingerprint=commandShape(c);authorize(state,access);requireThat(c.campaignId===state.id&&c.actorId===state.actorId,'Command actor/campaign mismatch');
  const w=readState(base,state);requireThat(c.expectedRevision===state.delta.revision,'Revision conflict');
@@ -91,7 +92,7 @@ function resolve(base,state,access,c){
  const roll=combatRoller(state.seed,scope);
  const duel=simulateDuel(sheet,sheetOf(w,opponent.id),{seed:'private-provider',roll,tactical:true,maxRounds:enc.maxRounds});
  for(const s of duel.actors)entities[s.id]=replaceSheet(w.entities[s.id],s);
- for(const e of duel.events)for(const ch of e.checks??[])checks.push(checkProjection(ch,id));
+ for(const e of duel.events)for(const ch of e.checks??[])checks.push(checkProjection(ch,id,actor.id));
  combat={profile:duel.mode,encounterId:enc.id,rounds:duel.rounds,actorIds:duel.actors.map(a=>a.id),apTrace:duel.events.filter(e=>Array.isArray(e.ap)).map(e=>({round:e.round,kind:e.kind,remaining:[...e.ap]}))};
  seconds=duel.elapsed;next.completedEncounters[enc.id]={eventId:id,outcome:duel.outcome,winner:duel.winner};
  fact('duel-resolved','Encuentro resuelto.',{encounterId:enc.id,outcome:duel.outcome,winnerId:duel.winner,rounds:duel.rounds});

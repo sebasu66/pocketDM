@@ -1,0 +1,18 @@
+{
+  "id": "act-20261129-sys09-editorial-unified-011",
+  "date": "2026-11-27",
+  "area": "Coordinación",
+  "owner": "SYS-09",
+  "status": "en-progreso",
+  "title": "Libro unificado y desglose de chequeos",
+  "summary": "Tarea 21: jerarquía editorial consistente, panel de diálogo pintado con scroll interno y proyección de condiciones visibles del actor controlado. Sin cambios de dados ni reglas.",
+  "changed": [
+    "vault-site/public/libro/edition/universal/editorial-series.mjs",
+    "vault-site/public/libro/check-contract.mjs",
+    "vault-site/simulation/check-breakdown.mjs",
+    "vault-site/public/docs/editorial-unified-v02.md"
+  ],
+  "next": "Revisión artística y coordinar proyección de skill-check avanzado, porcentajes, augmentación y estados sin tirada con SYS-01/07.",
+  "source": "https://github.com/sebasu66/pocketDM/tree/feature/editorial-universal-page-20261127",
+  "nodeIds": []
+}
