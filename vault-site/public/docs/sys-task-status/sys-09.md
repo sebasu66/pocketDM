@@ -167,3 +167,7 @@ Se recuperan formato tipográfico, papel coloreado, contorno y sombra, borde con
 ### Registro del mundo en la bóveda
 
 Sección /dm/mundo/#registros: 84 registros de autoría y pruebas, 192 relaciones, 55 fichas ilustradas, vínculos bidireccionales con la biblioteca y fuentes originales. Generador e índice JSON para agentes. Sin modificaciones del motor, sin publicación de dossiers privados, sin aprobación implícita del canon. Pruebas de integridad y navegador PASS.
+
+### Colección editorial v1
+
+Ocho plantillas independientes seleccionables en editor, galería y miniaventura de prueba. Papel continuo, encabezados, bordes orgánicos, retrato aprobado, fundidos y barras 9-slice con tintes configurables. Pruebas de contrato, navegador y regresiones PASS. Sin cambios de reglas ni estado real. Pendiente revisión artística del usuario y sincronización compartida.

@@ -1,0 +1,18 @@
+{
+  "id": "act-20261129-sys09-editorial-series-010",
+  "date": "2026-11-27",
+  "area": "Coordinación",
+  "owner": "SYS-09",
+  "status": "en-progreso",
+  "title": "Colección de ocho plantillas editoriales",
+  "summary": "Ocho diseños reutilizables, 11 escenas de prueba, papel continuo y opciones flotantes. Conserva resultados y decisiones existentes.",
+  "changed": [
+    "vault-site/public/libro/edition/universal/editorial-series.mjs",
+    "vault-site/public/libro/prueba/trial.mjs",
+    "vault-site/public/dm/libro/editorial/universal-editor.mjs",
+    "vault-site/public/docs/editorial-series-v01.md"
+  ],
+  "next": "Revisión artística del usuario; ajustar y versionar plantillas aprobadas.",
+  "source": "https://github.com/sebasu66/pocketDM/tree/feature/editorial-universal-page-20261127",
+  "nodeIds": []
+}

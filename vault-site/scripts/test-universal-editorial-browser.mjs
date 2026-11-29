@@ -10,6 +10,7 @@ for(const [width,height] of [[1280,900],[390,844],[360,640],[344,882],[800,666],
  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000});
  await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/dm/libro/universal/'});
  for(let i=0;i<80;i++){if(await ev("!!document.querySelector('book-universal-page')?.shadowRoot?.querySelector('.interaction button')"))break;await sleep(100)}
+ await ev("(()=>{const s=document.querySelector('#series');s.value='classic';s.dispatchEvent(new Event('change'))})()");
  const go=async id=>ev("(()=>{const s=document.getElementById('scene');s.value="+JSON.stringify(id)+";s.dispatchEvent(new Event('change'))})()");
  const at=async id=>assert.equal(await ev("document.querySelector('book-universal-page').pageId"),id);
  const choose=async id=>ev("document.querySelector('book-universal-page').shadowRoot.querySelector('button[data-choice-id="+id+"]').click()");

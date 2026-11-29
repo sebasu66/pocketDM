@@ -24,6 +24,7 @@ function apply(n,s={}){
  if(s.borderColor){n.style.borderColor=s.borderColor;n.style.borderStyle='solid';n.style.borderWidth='1px'}
  if(s.overflow)n.style.overflow=s.overflow;
  if(s.direction)n.style.flexDirection=s.direction;
+ if(s.fadeTop||s.fadeBottom)n.style.maskImage='linear-gradient(to bottom, transparent 0%, black '+(s.fadeTop??0)+'%, black '+(100-(s.fadeBottom??0))+'%, transparent 100%)';
  applyFinish(n,s);
 }
 
@@ -55,6 +56,7 @@ function edgeFinish(n,s,observerList){
  const ro=new ResizeObserver(draw);ro.observe(n);burnArt.addEventListener('load',draw);observerList.push(()=>{ro.disconnect();burnArt.removeEventListener('load',draw)});requestAnimationFrame(draw);
 }
 
+function tintFilter(n,id,color){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),filter=document.createElementNS(ns,'filter'),flood=document.createElementNS(ns,'feFlood'),composite=document.createElementNS(ns,'feComposite');svg.setAttribute('aria-hidden','true');svg.style.cssText='position:absolute;width:0;height:0;pointer-events:none';filter.id=id;filter.setAttribute('color-interpolation-filters','sRGB');flood.setAttribute('flood-color',color);flood.setAttribute('result','tint');composite.setAttribute('in','tint');composite.setAttribute('in2','SourceAlpha');composite.setAttribute('operator','in');filter.append(flood,composite);svg.append(filter);n.append(svg);return 'url(#'+id+')'}
 function skin(n,prefix,a){if(!a)return;const c=a.slice;n.style.setProperty('--'+prefix+'-image','url("'+a.src+'")');n.style.setProperty('--'+prefix+'-slice',[c.top,c.right,c.bottom,c.left].map(x=>x+'%').join(' ')+' fill');n.style.setProperty('--'+prefix+'-width',c.width+'px');n.classList.add('has-'+prefix)}
 function svgDie(){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 32 32');svg.setAttribute('aria-hidden','true');path.setAttribute('d','M16 2 29 9 29 23 16 30 3 23 3 9Z M16 2 8 12 3 23 M16 2 24 12 29 23 M8 12 24 12 16 30Z');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.5');svg.append(path);return svg}
 function symbol(a){if(a.cell){const c=a.cell,n=el('span','symbol sprite');n.setAttribute('aria-hidden','true');n.style.backgroundImage='url("'+a.src+'")';n.style.backgroundSize=(c.columns*100)+'% '+(c.rows*100)+'%';n.style.backgroundPosition=(c.columns===1?0:c.column/(c.columns-1)*100)+'% '+(c.rows===1?0:c.row/(c.rows-1)*100)+'%';return n}const im=el('img','symbol');im.src=a.src;im.alt='';return im}
@@ -109,13 +111,18 @@ export class BookUniversalPage extends HTMLElement{
     n=el('section','interaction');n.setAttribute('aria-label','Opciones de la situación');
     const a=r.interaction,k=item.skin??{},defaults={normal:k.optionNormal,hover:k.optionHover,selected:k.optionSelected};
     skin(n,'panel',k.panelSkin);
+    for(const [key,prop,unit] of [['optionWidth','--option-width','%'],['optionFontFamily','--option-font',''],['optionFontSize','--option-font-size','px'],['optionRotation','--option-rotation','deg'],['optionStagger','--option-stagger','px']])if(style[key]!==undefined)n.style.setProperty(prop,style[key]+unit);
+    if(style.optionFontFamily&&/Germania One|Almendra SC|MedievalSharp/i.test(style.optionFontFamily))requestEditorialFonts();
+    if(style.optionAlign)n.style.setProperty('--option-justify',{left:'start',center:'center',right:'end'}[style.optionAlign]);
+    if(style.optionShadowOpacity!==undefined)n.style.setProperty('--option-shadow',style.optionShadowOpacity?'drop-shadow(0px 3px 3px '+rgba('#000000',style.optionShadowOpacity)+')':'none');
+    for(const [key,kind] of [['optionTint','normal'],['optionHoverTint','hover'],['optionSelectedTint','selected']])if(style[key]&&style[key]!=='transparent')n.style.setProperty('--'+kind+'-filter',tintFilter(n,'skin-tint-'+kind,style[key]));
     if(style.optionTextColor)n.style.setProperty('--option-text',style.optionTextColor);
     if(style.optionHoverTextColor)n.style.setProperty('--option-hover-text',style.optionHoverTextColor);
     if(style.optionMinHeight)n.style.setProperty('--option-height',style.optionMinHeight+'px');
     if(a.title||a.subtitle){const head=el('header','interaction-header');if(a.title){const h=el('h3');h.textContent=a.title;head.append(h)}if(a.subtitle){const p=el('p','subtitle');p.textContent=a.subtitle;head.append(p)}n.append(head)}
     const history=el('div','interaction-history');history.append(...a.history.map(h=>historyEntry(h,defaults)));if(a.history.length)n.append(history);
     if(a.text){const p=el('p','interaction-text');p.textContent=a.text;n.append(p)}
-    const opts=el('div','options');for(const o of a.options){const b=el('button','choice-row');b.type='button';b.dataset.choiceId=o.id;b.disabled=!!o.disabled||this.#busy;choiceSkin(b,{...defaults,...o.skin});if(o.image)b.append(symbol(o.image));else if(o.skill){const icon=el('span','symbol');icon.append(svgDie());b.append(icon)}const label=el('span','choice-label');label.append(textNode(o.label));if(o.skill){const skill=el('span','choice-skill');skill.textContent='Chequeo · '+o.skill.label;label.append(skill)}b.append(label);b.onclick=()=>this.#choose(r,o,b);opts.append(b)}n.append(opts);
+    const opts=el('div','options');for(const [index,o] of a.options.entries()){const b=el('button','choice-row');b.style.setProperty('--choice-index',index);b.type='button';b.dataset.choiceId=o.id;b.disabled=!!o.disabled||this.#busy;choiceSkin(b,{...defaults,...o.skin});if(o.image)b.append(symbol(o.image));else if(o.skill){const icon=el('span','symbol');icon.append(svgDie());b.append(icon)}const label=el('span','choice-label');label.append(textNode(o.label));if(o.skill){const skill=el('span','choice-skill');skill.textContent='Chequeo · '+o.skill.label;label.append(skill)}b.append(label);b.onclick=()=>this.#choose(r,o,b);opts.append(b)}n.append(opts);
     const status=el('p','status');status.setAttribute('role','status');status.textContent=a.status??'';if(a.terminal&&!status.textContent)status.textContent='Fin de la aventura';n.append(status,...children.map(build));
    }
    n.dataset.elementId=id;n.dataset.kind=type;apply(n,style);if(type==='image')edgeFinish(n,style,this.#edgeCleanups);return n;

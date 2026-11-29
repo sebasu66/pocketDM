@@ -75,3 +75,10 @@ h2.copy{font-size:clamp(24px,4cqw,44px);font-weight:500;line-height:1.15}
 .options{gap:var(--option-gap,8px)}
 .options button.choice-row,.history-entry.choice-row{padding:var(--option-padding,12px) calc(var(--option-padding,12px) + 4px)}
 .symbol{width:var(--symbol-size,30px);height:var(--symbol-size,30px)}
+
+/* Optional editorial styling; original templates retain their defaults. */
+.options{justify-items:var(--option-justify,stretch)}
+.options button.choice-row,.history-entry.choice-row{width:var(--option-width,100%);font-family:var(--option-font,inherit);font-size:var(--option-font-size,1em);transform:translateX(calc(var(--choice-index,0)*var(--option-stagger,0px))) rotate(var(--option-rotation,0deg));filter:var(--option-shadow,none)}
+.choice-row.has-normal::before{filter:var(--normal-filter,none)}
+.choice-row.has-hover:not(:disabled):is(:hover,:focus-visible)::before{filter:var(--hover-filter,var(--normal-filter,none))}
+.choice-row.chosen.has-selected::before{filter:var(--selected-filter,var(--normal-filter,none))}

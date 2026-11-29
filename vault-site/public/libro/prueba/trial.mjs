@@ -1,21 +1,9 @@
 import '../edition/universal/book-page.mjs';
 import {samples} from '../edition/universal/demo-content.mjs';
-import {make,route} from '../edition/universal/demo-design.mjs';
+import {makeEditorial,route} from '../edition/universal/editorial-series.mjs';
 const page=document.querySelector('book-universal-page'),byId=new Map(samples.map(p=>[p.id,p])),key='pocketdm-universal-trial-v1';
 let active=byId.get('cover'),answer='';
-function documentFor(p,response){
- const d=make(p,response);
- // This cover is an authored trial composition, not a new canonical campaign.
- if(p.id==='cover'){
-  d.content.bindings['scene.background']='BKG/orange_sky';
-  d.content.bindings['scene.titleImage']='LOGO/stormkeep';
-  d.composition.overrides.hero={base:{ratio:1.8},mobile:{ratio:.95},fold:{ratio:1.5}};
-  d.composition.overrides.background={base:{fit:'cover',objectX:50,objectY:50,cameraEnabled:true,cameraStartX:50,cameraStartY:50,cameraStartZoom:1,cameraEndX:50,cameraEndY:48,cameraEndZoom:1.12,cameraDuration:5}};
-  d.composition.overrides['title-art']={base:{x:7,y:3,width:86,height:35},mobile:{height:28}};
-  d.content.bindings['scene.description']=['El farol del paso','Miniaventura de muestra. Una noche, un encargo y tres desenlaces.'];
- }
- return d
-}
+function documentFor(p,response){return makeEditorial(p,response)}
 function save(){try{sessionStorage.setItem(key,JSON.stringify({pageId:active.id,answer}))}catch{}}
 function show(id,nextAnswer='',scroll=true){
  const p=byId.get(id);if(!p)throw Error('Situación desconocida');
