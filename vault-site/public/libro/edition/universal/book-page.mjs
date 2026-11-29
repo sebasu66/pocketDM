@@ -119,7 +119,8 @@ export class BookUniversalPage extends HTMLElement{
     if(style.optionTextColor)n.style.setProperty('--option-text',style.optionTextColor);
     if(style.optionHoverTextColor)n.style.setProperty('--option-hover-text',style.optionHoverTextColor);
     if(style.optionMinHeight)n.style.setProperty('--option-height',style.optionMinHeight+'px');
-    if(a.title||a.subtitle){const head=el('header','interaction-header');if(a.title){const h=el('h3');h.textContent=a.title;head.append(h)}if(a.subtitle){const p=el('p','subtitle');p.textContent=a.subtitle;head.append(p)}n.append(head)}
+    const genericQuestion=/^(que haces|que hace|que vas a hacer|que haras|what do you do)[?!.]*$/i.test((a.title??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/^¿/,'').trim());const title=a.options.length===1&&genericQuestion?'':a.title;
+    if(title||a.subtitle){const head=el('header','interaction-header');if(title){const h=el('h3');h.textContent=title;head.append(h)}if(a.subtitle){const p=el('p','subtitle');p.textContent=a.subtitle;head.append(p)}n.append(head)}
     const history=el('div','interaction-history');history.append(...a.history.map(h=>historyEntry(h,defaults)));if(a.history.length)n.append(history);
     if(a.text){const p=el('p','interaction-text');p.textContent=a.text;n.append(p)}
     const opts=el('div','options');for(const [index,o] of a.options.entries()){const b=el('button','choice-row');b.style.setProperty('--choice-index',index);b.type='button';b.dataset.choiceId=o.id;b.disabled=!!o.disabled||this.#busy;choiceSkin(b,{...defaults,...o.skin});if(o.image)b.append(symbol(o.image));else if(o.skill){const icon=el('span','symbol');icon.append(svgDie());b.append(icon)}const label=el('span','choice-label');label.append(textNode(o.label));if(o.skill){const skill=el('span','choice-skill');skill.textContent='Chequeo · '+o.skill.label;label.append(skill)}b.append(label);b.onclick=()=>this.#choose(r,o,b);opts.append(b)}n.append(opts);

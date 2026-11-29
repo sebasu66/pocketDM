@@ -64,7 +64,7 @@ export function makeEditorial(p,response=''){
  Object.assign(d.content.bindings,{'scene.background':bg[p.id],'editorial.eyebrow':labels[kind],'editorial.city':'BKG/stormkeep','editorial.pc':'PC/galahad'});
  if(kind==='cover')d.content.bindings['scene.titleImage']='LOGO/stormkeep';
  if(kind==='dialogue')d.content.bindings['npc.portrait']='NPC/blacksmith';
- if(kind!=='dialogue')d.content.interaction.title='';
+ if(kind!=='dialogue')d.content.interaction.title=d.content.interaction.options.length>1&&!d.content.interaction.terminal?'¿Qué hacés?':'';
  return d;
 }
 export {route,samples};
